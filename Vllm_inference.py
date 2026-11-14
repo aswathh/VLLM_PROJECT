@@ -7,7 +7,7 @@ from vllm import LLM, SamplingParams
 model_folder = "models/SmolLM2-360M-Instruct"
 
 start = time.time()
-llm = LLM(model=model_folder, gpu_memory_utilization=0.8, max_model_len=2048)
+llm = LLM(model=model_folder, gpu_memory_utilization=0.7, max_model_len=2048,enforce_eager=True, )
 load_time = time.time() - start
 
 settings = SamplingParams(temperature=0, max_tokens=200)
